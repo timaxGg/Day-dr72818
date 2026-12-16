@@ -292,7 +292,10 @@ function fremderLauf(){try{execSync("git fetch -q --depth=1 origin daten",{cwd:R
   return d.wer&&d.wer!==WER&&Date.now()-d.t<4*6e4?d.wer:null}catch(e){return null}}
 
 /* ---------- Ablauf ---------- */
-export async function main(){const start=Date.now();log("Start",WER,REPO);
+export async function main(){const start=Date.now();
+  // Stillgelegt (Besitzer 16.12.2026): Der neue Bot (day_trader_core) übernimmt Telegram. Keine Meldungen, kein getUpdates mehr.
+  if(fs.existsSync(new URL("../STILLGELEGT",import.meta.url))){console.log("Alter Bot ist stillgelegt (Datei STILLGELEGT). Er bleibt ruhig.");setInterval(()=>{},1<<30);return new Promise(()=>{})}
+  log("Start",WER,REPO);
   if(WER==="github"){const f=fremderLauf();if(f){log(`${f} läuft – GitHub bleibt Backup und beendet sich.`);return}}
   // Ausfall erkennen: Lücke während der Börsenzeit
   if(S.letzt&&start-S.letzt>10*6e4&&(offen("us")||offen("de"))){S.ausfall.push({von:S.letzt,bis:start,min:Math.round((start-S.letzt)/6e4)});protokoll("info","",`Bot war ${Math.round((start-S.letzt)/6e4)} Min. nicht erreichbar`)}
